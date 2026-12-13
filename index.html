@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>आत्मनिर्भर सीप तथा ध्यान केन्द्र | प्रिमियम प्लेटफर्म</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-light: #1e293b;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --accent: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-badge {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .status-badge.active {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3.5rem 5% 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #fbbf24, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #000;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--card-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 5% 4rem;
+    }
+
+    /* Ad Slot Placeholder */
+    .ad-slot {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px dashed #475569;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 1.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .tag-free {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+    }
+
+    .tag-pro {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--primary);
+    }
+
+    .card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .locked-overlay {
+      margin-top: 1rem;
+      padding: 0.8rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* AI Assistant Section */
+    .ai-box {
+      background: var(--card);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chat-window {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .msg {
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      max-width: 85%;
+      font-size: 0.92rem;
+    }
+
+    .msg-ai {
+      background: var(--card-light);
+      align-self: flex-start;
+      border-left: 3px solid var(--primary);
+    }
+
+    .msg-user {
+      background: #1d4ed8;
+      align-self: flex-end;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Skill Manager (Premium) */
+    .skill-manager {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .skill-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .skill-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.6rem;
+      text-align: center;
+    }
+
+    .qr-box {
+      background: #fff;
+      color: #000;
+      width: 250px;
+      height: 250px;
+      margin: 1rem auto;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+      border: 2px solid var(--primary);
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">💡 आत्मनिर्भर सीप केन्द्र</div>
+    <div style="display:flex; align-items:center; gap:0.8rem;">
+      <span id="planBadge" class="status-badge">निःशुल्क योजना (Free Trial)</span>
+      <button id="openUpgradeBtn" class="btn" onclick="openModal()">प्रिमियम बत्ती बाल्नुहोस् (रु. ५००/महिना)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>सीप सिक्नुहोस्, ध्यान साधना गर्नुहोस् र आत्मनिर्भर बन्नुहोस्</h1>
+    <p>सुरुमा निःशुल्क झलक हेर्नुहोस्। पूर्ण ब्लुप्रिन्ट, २१-दिने ध्यान र व्यक्तिगत AI मार्गदर्शकका लागि मासिक रु. ५०० को प्रिमियम सदस्यता सक्रिय गर्नुहोस्।</p>
+    <button class="btn" onclick="openModal()">अहिले नै प्रिमियम अनलक गर्नुहोस्</button>
+  </section>
+
+  <div class="container">
+    <!-- Ad Slot 1 -->
+    <div class="ad-slot" id="ad-slot-top">
+      [विज्ञापन स्थान १ - पछि Google AdSense / Adsterra को कोड यहाँ पेस्ट गर्नुहोस्]
+    </div>
+
+    <!-- Free Teaser Section -->
+    <div class="section-title">
+      <h2>१. निःशुल्क झलक (सुरुवाती मार्गदर्शन)</h2>
+      <span style="color:var(--accent); font-size:0.9rem;">सबैका लागि खुला</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag tag-free">निःशुल्क झलक</span>
+        <h3>🧘‍♂️ ध्यान र मानसिक एकाग्रता</h3>
+        <p>बिहान १५ मिनेट गहिरो श्वासप्रश्वास र मौन ध्यानले दिमागको तनाव हटाउँछ र निर्णय क्षमता तेब्बर बढाउँछ।</p>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-free">निःशुल्क झलक</span>
+        <h3>💻 आधारभूत डिजिटल सीप</h3>
+        <p>मोबाइल र ल्यापटपबाट अनलाइन काम सुरु गर्न आवश्यक आधारभूत उपकरण र समय व्यवस्थापनको सूत्र।</p>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-free">निःशुल्क झलक</span>
+        <h3>🚀 आत्मनिर्भरताको पहिलो पाइला</h3>
+        <p>सानो लगानीमा आफ्नै सीपलाई आम्दानीमा बदल्ने मानसिकता र दैनिक अनुशासनको सुरुवाती अभ्यास।</p>
+      </div>
+    </div>
+
+    <!-- Premium Locked Section -->
+    <div class="section-title">
+      <h2>२. प्रिमियम पाठ्यक्रम र कमाइ ब्लुप्रिन्ट</h2>
+      <span style="color:var(--primary); font-size:0.9rem;">रु. ५०० / महिना</span>
+    </div>
+
+    <div class="grid" id="premiumContentGrid">
+      <div class="card">
+        <span class="tag tag-pro">प्रिमियम</span>
+        <h3>🔥 २१-दिने गहिरो ध्यान र ऊर्जा साधना</h3>
+        <p class="pro-text hidden">दिन १ देखि २१ सम्मको पूर्ण ध्यान तालिका, एकाग्रता मन्त्र, र मानसिक शक्तिको व्यावहारिक अभ्यास।</p>
+        <div class="locked-overlay pro-lock">
+          <p>🔒 यो पूर्ण पाठ प्रिमियम सदस्यका लागि मात्र खुला छ।</p>
+          <button class="btn" style="margin-top:0.5rem;" onclick="openModal()">रु. ५०० मा अनलक गर्नुहोस्</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-pro">प्रिमियम</span>
+        <h3>💰 मासिक आम्दानी र फ्रीलान्सिङ ब्लुप्रिन्ट</h3>
+        <p class="pro-text hidden">घरमै बसेर डिजिटल सीप, कन्टेन्ट र अनलाइन सेवाबाट नियमित आम्दानी गर्ने चरणबद्ध तरिका।</p>
+        <div class="locked-overlay pro-lock">
+          <p>🔒 कमाइको पूरा गाइड हेर्न प्रिमियम बत्ती बाल्नुहोस्।</p>
+          <button class="btn" style="margin-top:0.5rem;" onclick="openModal()">रु. ५०० मा अनलक गर्नुहोस्</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-pro">प्रिमियम</span>
+        <h3>📈 व्यक्तिगत व्यवसाय र ब्रान्ड निर्माण</h3>
+        <p class="pro-text hidden">आफ्नो सीपलाई ब्रान्ड बनाएर ग्राहक आकर्षित गर्ने र दिगो व्यवसाय खडा गर्ने पूर्ण रणनीति।</p>
+        <div class="locked-overlay pro-lock">
+          <p>🔒 पूर्ण रणनीति अनलक गर्न सदस्यता लिनुहोस्।</p>
+          <button class="btn" style="margin-top:0.5rem;" onclick="openModal()">रु. ५०० मा अनलक गर्नुहोस्</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Slot 2 -->
+    <div class="ad-slot" id="ad-slot-middle">
+      [विज्ञापन स्थान २ - पछि एड नेटवर्कको कोड यहाँ पेस्ट गर्नुहोस्]
+    </div>
+
+    <!-- AI Assistant Section -->
+    <div class="ai-box">
+      <div class="ai-header">
+        <div>
+          <h3>🤖 व्यक्तिगत AI सीप तथा ध्यान सहायक</h3>
+          <p style="color:var(--muted); font-size:0.85rem;">निःशुल्क परीक्षणमा २ प्रश्न सोध्न मिल्छ; पूर्ण मार्गदर्शनका लागि प्रिमियम सक्रिय गर्नुहोस्।</p>
+        </div>
+        <span id="trialCounter" class="status-badge">बाँकी निःशुल्क प्रश्न: २</span>
+      </div>
+
+      <div class="chat-window" id="chatWindow">
+        <div class="msg msg-ai">
+          नमस्ते! म तपाईंको सीप र ध्यान सहायक हुँ। <strong>तिमीहरूले प्रिमियम बत्ती लगाउ, तिमीहरूलाई झन् धेरै फाइदा हुन्छ</strong>—किनकि प्रिमियममा तिमीले पूर्ण ध्यान साधना, कमाईको ब्लुप्रिन्ट र असीमित AI सल्लाह पाउँछौ। अहिले परीक्षणका लागि एउटा प्रश्न सोध्नुहोस्!
+        </div>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" id="userPrompt" placeholder="उदाहरण: ध्यान कसरी सुरु गर्ने वा कुन सीप सिक्ने?" onkeypress="if(event.key==='Enter') askAI()" />
+        <button class="btn" onclick="askAI()">सोध्नुहोस्</button>
+      </div>
+    </div>
+
+    <!-- Premium Skill Manager -->
+    <div class="skill-manager">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <h3>🛠️ मेरो सीप व्यवस्थापन तालिका (प्रिमियम सुविधा)</h3>
+          <p style="color:var(--muted); font-size:0.85rem;">आफूले सिक्न चाहेको नयाँ सीप र लक्ष्य यहाँ सुरक्षित राख्नुहोस्।</p>
+        </div>
+        <span id="skillLockNote" style="color:var(--primary); font-size:0.85rem;">🔒 प्रिमियम सदस्यका लागि मात्र</span>
+      </div>
+
+      <div id="skillManagerLocked" class="locked-overlay" style="margin-top:1rem;">
+        <p>नयाँ सीप थप्न र प्रगति ट्र्याक गर्न मासिक रु. ५०० को प्रिमियम सदस्यता लिनुहोस्।</p>
+        <button class="btn" style="margin-top:0.6rem;" onclick="openModal()">प्रिमियम सक्रिय गर्नुहोस्</button>
+      </div>
+
+      <div id="skillManagerUnlocked" class="hidden">
+        <div class="skill-form">
+          <input type="text" id="skillName" placeholder="सीपको नाम (जस्तै: भिडियो एडिटिङ)" />
+          <select id="skillCategory">
+            <option value="ध्यान र अनुशासन">ध्यान र अनुशासन</option>
+            <option value="डिजिटल सीप">डिजिटल सीप</option>
+            <option value="आम्दानी र व्यवसाय">आम्दानी र व्यवसाय</option>
+          </select>
+          <button class="btn" onclick="addSkill()">थप्नुहोस्</button>
+        </div>
+        <div id="skillList" class="grid" style="margin-top:1.2rem;"></div>
+      </div>
+    </div>
+
+    <!-- Ad Slot 3 -->
+    <div class="ad-slot" id="ad-slot-bottom">
+      [विज्ञापन स्थान ३ - फुटर विज्ञापन कोड यहाँ राख्नुहोस्]
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal">
+      <h3 style="color:var(--primary); margin-bottom:0.4rem;">प्रिमियम सदस्यता (रु. ५०० / महिना)</h3>
+      <p style="color:var(--muted); font-size:0.9rem;">तलको QR कोड eSewa वा Khalti बाट स्क्यान गरी रु. ५०० भुक्तानी गर्नुहोस्।</p>
+
+      <div class="qr-box">
+        <img src="qr.jpg" alt="प्रिमियम भुक्तानी QR कोड" onerror="this.style.display='none'; this.parentElement.innerHTML='<small>कृपया अपनी QR इमेज को <b>qr.jpg</b> नाम से GitHub में अपलोड करें</small>';" />
+      </div>
+
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.8rem;">भुक्तानी गरेपछि ट्रान्जेक्सन ID (Transaction Code) तल लेखेर सक्रिय गर्नुहोस्:</p>
+      <input type="text" id="txnInput" placeholder="Transaction ID लेख्नुहोस् (उदाहरण: 09X8AB)" style="margin-bottom:0.8rem;" />
+
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn" style="flex:1;" onclick="activatePremium()">भुक्तानी पुष्टि गर्नुहोस्</button>
+        <button class="btn btn-secondary" onclick="closeModal()">बन्द गर्नुहोस्</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isPremium = localStorage.getItem('isPremiumUser') === 'true';
+    let freeQuestionsLeft = parseInt(localStorage.getItem('freeQuestionsLeft') || '2', 10);
+    let savedSkills = JSON.parse(localStorage.getItem('userSkills') || '[]');
+
+    function updateUI() {
+      const badge = document.getElementById('planBadge');
+      const upgradeBtn = document.getElementById('openUpgradeBtn');
+      const trialCounter = document.getElementById('trialCounter');
+
+      if (isPremium) {
+        badge.textContent = '✅ प्रिमियम सक्रिय (रु. ५००/महिना)';
+        badge.classList.add('active');
+        upgradeBtn.textContent = 'प्रिमियम सक्रिय छ';
+        trialCounter.textContent = 'असीमित AI प्रश्न उपलब्ध';
+
+        document.querySelectorAll('.pro-lock').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.pro-text').forEach(el => el.classList.remove('hidden'));
+
+        document.getElementById('skillManagerLocked').classList.add('hidden');
+        document.getElementById('skillManagerUnlocked').classList.remove('hidden');
+        document.getElementById('skillLockNote').textContent = '✅ अनलक गरिएको';
+        renderSkills();
+      } else {
+        trialCounter.textContent = `बाँकी निःशुल्क प्रश्न: ${freeQuestionsLeft}`;
+      }
+    }
+
+    function openModal() {
+      document.getElementById('paymentModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    function activatePremium() {
+      const txn = document.getElementById('txnInput').value.trim();
+      if (txn.length < 4) {
+        alert('कृपया भुक्तानीको सही Transaction ID लेख्नुहोस्।');
+        return;
+      }
+      isPremium = true;
+      localStorage.setItem('isPremiumUser', 'true');
+      closeModal();
+      updateUI();
+      appendMessage('ai', 'बधाई छ! तपाईंको प्रिमियम बत्ती बलिसकेको छ। अब सबै ध्यान साधना, सीप ब्लुप्रिन्ट र असीमित AI सहायक खुला भएका छन्।');
+    }
+
+    function appendMessage(sender, text) {
+      const chatWindow = document.getElementById('chatWindow');
+      const div = document.createElement('div');
+      div.className = `msg ${sender === 'user' ? 'msg-user' : 'msg-ai'}`;
+      div.innerHTML = text;
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function askAI() {
+      const input = document.getElementById('userPrompt');
+      const question = input.value.trim();
+      if (!question) return;
+
+      appendMessage('user', question);
+      input.value = '';
+
+      if (!isPremium && freeQuestionsLeft <= 0) {
+        setTimeout(() => {
+          appendMessage('ai', '🔒 तपाईंको निःशुल्क परीक्षण सकिएको छ। <strong>तिमीहरूले प्रिमियम बत्ती लगाउ, तिमीहरूलाई झन् धेरै फाइदा हुन्छ!</strong> मासिक रु. ५०० मा प्रिमियम खोलेर असीमित मार्गदर्शन लिनुहोस्।');
+          openModal();
+        }, 400);
+        return;
+      }
+
+      if (!isPremium) {
+        freeQuestionsLeft--;
+        localStorage.setItem('freeQuestionsLeft', freeQuestionsLeft.toString());
+        updateUI();
+      }
+
+      setTimeout(() => {
+        let reply = '';
+        if (question.includes('ध्यान')) {
+          reply = 'ध्यान सुरु गर्न हरेक बिहान १०-१५ मिनेट शान्त ठाउँमा बसेर आफ्नो श्वासमा ध्यान केन्द्रित गर्नुहोस्। प्रिमियम खण्डमा २१-दिने पूरा ध्यान तालिका राखिएको छ—प्रिमियम बत्ती बाल्नुभयो भने झन् छिटो प्रगति हुनेछ!';
+        } else if (question.includes('पैसा') || question.includes('कमाइ') || question.includes('सीप')) {
+          reply = 'कमाइ गर्न पहिले एउटा उच्च माग भएको सीप (जस्तै डिजिटल मार्केटिङ, कोडिङ वा भिडियो एडिटिङ) छान्नुहोस् र दैनिक २ घण्टा अभ्यास गर्नुहोस्। प्रिमियम सदस्यतामा पूरा कमाई ब्लुप्रिन्ट उपलब्ध छ।';
+        } else {
+          reply = `तपाईंको प्रश्न "${question}" निकै राम्रो छ। यसको सफल अभ्यासका लागि दैनिक अनुशासन र सही मार्गदर्शन चाहिन्छ। <strong>प्रिमियम बत्ती लगाउनुहोस्, तपाईंलाई झन् धेरै फाइदा हुन्छ</strong>—जहाँ पूर्ण चरणबद्ध योजना र असीमित सल्लाह मिल्छ।`;
+        }
+        appendMessage('ai', reply);
+      }, 450);
+    }
+
+    function addSkill() {
+      const name = document.getElementById('skillName').value.trim();
+      const cat = document.getElementById('skillCategory').value;
+      if (!name) return;
+
+      savedSkills.push({ name, cat });
+      localStorage.setItem('userSkills', JSON.stringify(savedSkills));
+      document.getElementById('skillName').value = '';
+      renderSkills();
+    }
+
+    function renderSkills() {
+      const list = document.getElementById('skillList');
+      list.innerHTML = '';
+      savedSkills.forEach((s, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<span class="tag tag-pro">${s.cat}</span><h4>${s.name}</h4><button class="btn btn-secondary" style="margin-top:0.6rem; padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="removeSkill(${idx})">हटाउनुहोस्</button>`;
+        list.appendChild(card);
+      });
+    }
+
+    function removeSkill(idx) {
+      savedSkills.splice(idx, 1);
+      localStorage.setItem('userSkills', JSON.stringify(savedSkills));
+      renderSkills();
+    }
+
+    updateUI();
+  </script>
+</body>
+  </html>
